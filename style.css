@@ -241,7 +241,19 @@ h3 { font-weight: 600; font-size: 1.1rem; margin: 0 0 0.2rem; }
 }
 .people .name { font-family: var(--serif-display); font-size: 1.3rem; }
 .people .role { color: var(--ink-2); font-size: 1rem; }
-.people .placeholder { color: var(--ink-2); font-style: italic; }
+.people.with-photos li { flex-direction: row; align-items: center; gap: 1.25rem; }
+.people.with-photos .name,
+.people.with-photos .role { display: block; }
+.people .photo {
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--blue) 35%, var(--bg)),
+    color-mix(in srgb, var(--green) 35%, var(--bg)));
+}
 
 /* Footer */
 footer { padding: 2rem 0 4rem; }
