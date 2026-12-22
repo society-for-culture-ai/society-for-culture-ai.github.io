@@ -95,8 +95,28 @@ nav a {
 }
 nav a:hover { color: var(--ink); }
 
-/* Hero */
-.hero { padding: 6rem 0 4.5rem; }
+/* Hero: a soft, blurred evening-sky wash behind the title */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 6rem 0 4.5rem;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -20% -10% -10%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 55% at 18% 20%, color-mix(in srgb, var(--blue) 45%, transparent), transparent 70%),
+    radial-gradient(35% 50% at 55% 10%, color-mix(in srgb, var(--lilac) 30%, transparent), transparent 70%),
+    radial-gradient(45% 55% at 88% 45%, color-mix(in srgb, var(--peach) 35%, transparent), transparent 70%),
+    radial-gradient(40% 45% at 40% 80%, color-mix(in srgb, var(--green) 22%, transparent), transparent 70%);
+  filter: blur(40px);
+  /* fade into the page below */
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
 h1 {
   font-family: var(--serif-display);
   font-size: clamp(2.4rem, 7vw, 3.8rem);
